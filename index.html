@@ -183,6 +183,7 @@ body.isPhone .frame{border-radius:34px;padding:9px}body.isPhone .vp{border-radiu
 .etools .grp{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .etools .btn{height:46px;font-size:15px;font-weight:500;padding:0 8px}
 .etools .btn.on{border-color:var(--cy);background:rgba(52,225,204,.16);box-shadow:0 0 16px -6px var(--cy)}
+.delhint{grid-column:1/-1;margin:0;text-align:center;font-size:13px;color:var(--mu)}
 .ehint{font-size:14px;color:#c9f7ef;min-height:42px;margin:0}
 .ewarn{font-size:14px;color:#ffd28a;margin:0;min-height:20px}
 .palette{display:none;grid-template-columns:1fr 1fr 1fr;gap:6px}.palette.on{display:grid}
@@ -997,7 +998,8 @@ function drawTools(){
     <div class="grp">
       <button class="btn" id="aRename" ${sel&&sel.k==="room"?"":"disabled"}>${ic("rename")}שינוי שם</button>
       <button class="btn" id="aRotate" ${sel&&sel.k==="furn"?"":"disabled"}>${ic("rotate")}סיבוב</button>
-      <button class="btn" id="aDelete" ${sel&&sel.k!=="room"?"":"disabled"} style="grid-column:1/-1">${ic("trash")}${sel&&sel.k==="door"?"מחיקת דלת":sel&&sel.k==="win"?"מחיקת חלון":"מחיקת רהיט"}</button>
+      <button class="btn" id="aDelete" ${sel&&sel.k!=="room"?"":"disabled"} style="grid-column:1/-1">${ic("trash")}${sel&&sel.k==="door"?"מחיקת דלת":sel&&sel.k==="win"?"מחיקת חלון":sel&&sel.k==="furn"?"מחיקת רהיט":"מחיקה"}</button>
+      ${sel&&sel.k!=="room"?"":`<p class="delhint">בחרו דלת, חלון או רהיט בשרטוט</p>`}
     </div>
     <p class="ewarn">${un.length?`אין כניסה ל: ${un.map(r=>esc(r.n)).join(", ")}. הוסיפו דלת.`:""}</p>
     <div class="grp" style="margin-top:auto">
@@ -1018,6 +1020,7 @@ function drawTools(){
 }
 $("#esvg").addEventListener("pointerdown",(e)=>{
   const t=e.target, p=svgPt(e);
+  if((tool==="door"&&t.dataset.door!==undefined)||(tool==="win"&&t.dataset.win!==undefined)) tool="select";
   if(tool==="door"){
     let best=null,bd=.5;
     for(const ed of sharedEdges()){ const along=ed.o==="v"?p.y:p.x, across=ed.o==="v"?p.x:p.y; if(along<ed.s+GAP+.1||along>ed.e-GAP-.1) continue; const d=Math.abs(across-ed.c); if(d<bd){bd=d;best={o:ed.o,c:ed.c,p:Math.round(along*10)/10};} }
