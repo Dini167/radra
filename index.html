@@ -106,7 +106,9 @@ button:focus-visible{outline:2px solid var(--cy);outline-offset:3px}
 .btn.vi{background:rgba(180,140,255,.2);border-color:rgba(180,140,255,.6)}
 .btn[disabled]{opacity:.4;cursor:not-allowed}
 .btn.sm{height:46px;font-size:16px;padding:0 14px}
-.steps{list-style:none;margin:0;padding:0;display:grid;gap:4px;font-size:14px}
+.dist{color:#c9f7ef;font-size:16px}
+.awaylast{margin-top:10px;padding-top:16px;border-top:1px solid rgba(150,190,255,.14)}.awaynote{color:var(--mu);font-size:15px}
+.steps{list-style:none;margin:10px 0 0;padding:16px 0 0;border-top:1px solid rgba(150,190,255,.14);display:grid;gap:12px;font-size:16px}
 .steps li{display:flex;gap:9px;align-items:center;color:var(--mu);transition:color .25s}
 .steps li b{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;border:1px solid rgba(52,225,204,.35);color:#c9f7ef}
 .steps li.on{color:var(--tx)}.steps li.on b{background:var(--cy);color:#051020;box-shadow:0 0 12px var(--cy)}
@@ -411,8 +413,8 @@ const items = [
   {n:"ארנק",i:"wallet",x:7.25,y:.36,z:.92,s:"על השידה",h:"גובה שידה",b:74,moved:"לפני יומיים",atHome:true},
   {n:"בקבוק מים",i:"bottle",x:2.85,y:5.9,z:.78,s:"על שולחן האוכל",h:"גובה שולחן",b:58,moved:"לפני 9 שעות",atHome:true},
   {n:"מטרייה",i:"umbrella",x:6.3,y:1.25,z:.1,s:"על הרצפה, ליד מתלה המעילים",h:"רצפה",b:14,moved:"לפני שבועיים",atHome:true},
-  {n:"משקפי שמש",i:"glasses",x:4.9,y:6.9,z:1.02,s:"על ארון הנעליים",h:"גובה ארון",b:88,moved:"היום 07:41",atHome:false,left:"07:41",lastRoom:"מסדרון",with:"תיק סמינר"},
-  {n:"תיק סמינר",i:"bag",x:5.3,y:7.0,z:.05,s:"על הרצפה ליד הדלת",h:"רצפה",b:71,moved:"היום 07:41",atHome:false,left:"07:41",lastRoom:"מסדרון",with:"משקפי שמש"}
+  {n:"משקפי שמש",i:"glasses",x:4.9,y:6.9,z:1.02,s:"על ארון הנעליים",h:"גובה ארון",b:88,moved:"היום 07:12",atHome:false,left:"07:12",lastRoom:"מסדרון",with:"תיק סמינר"},
+  {n:"תיק סמינר",i:"bag",x:5.3,y:7.0,z:.05,s:"על הרצפה ליד הדלת",h:"רצפה",b:71,moved:"היום 07:12",atHome:false,left:"07:12",lastRoom:"מסדרון",with:"משקפי שמש"}
 ];
 
 /* ---------- walls are derived from the rooms, then cut at doors ---------- */
@@ -641,7 +643,7 @@ function isoSVG(it,route,ringing){
     r=`<path d="${d}" fill="none" stroke="${away?"#b48cff":"#34e1cc"}" stroke-opacity=".25" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/><path id="rp" d="${d}" fill="none" stroke="${col}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" ${away?'stroke-dasharray="10 10"':""} filter="url(#gl)"/>`;
     xr=`<path d="${d}" fill="none" stroke="${col}" stroke-opacity=".6" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round"/>`;
   }
-  if(it) pin = it.atHome ? pinSVG(it.x,it.y,it.z,it.n,ringing?"#ffb02e":"#34e1cc",ringing) : pinSVG(FRONT,H+.7,0,`יצא ב-${it.left}`,"#b48cff",false);
+  if(it) pin = it.atHome ? pinSVG(it.x,it.y,it.z,it.n,ringing?"#ffb02e":"#34e1cc",ringing) : pinSVG(FRONT,H+.7,0,"יצא מכאן","#b48cff",false);
   const labels = house.rooms.filter(q=>VIEW==="front"||q.n!=="מסדרון").map(q=>{const [x,y]=P((q.x0+q.x1)/2,q.n==="מסדרון"?q.y0+.45:(q.y0+q.y1)/2,0), w=20+q.n.length*8;if(VIEW==="front") return `<text x="${x.toFixed(0)}" y="${(y+5).toFixed(0)}" text-anchor="middle" font-family="Heebo" font-size="14" font-weight="${q===room?700:400}" fill="${q===room?"#e8f1ff":"#9fb0d6"}" paint-order="stroke" stroke="#0a1030" stroke-width="4">${esc(q.n)}</text>`;
     return `<g><rect x="${(x-w/2).toFixed(0)}" y="${(y-11).toFixed(0)}" width="${w}" height="22" rx="11" fill="rgba(5,10,24,.72)" stroke="${q===room?"rgba(138,240,226,.8)":"rgba(138,240,226,.2)"}"/><text x="${x.toFixed(0)}" y="${(y+5).toFixed(0)}" text-anchor="middle" font-family="Heebo" font-size="13" font-weight="${q===room?700:400}" fill="${q===room?"#e8f1ff":"#8fa3c8"}">${esc(q.n)}</text></g>`;}).join("");
   return `<svg viewBox="${VB}" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${DEFS}${FLOOR}${hl}${r}${BOXES}${xr}${labels}${DOORLBL}${pin}<circle id="walker" r="7" fill="#fff" stroke="#34e1cc" stroke-width="4" opacity="0" filter="url(#gl2)"/></svg>`;
@@ -692,7 +694,7 @@ scr.innerHTML=`
 /* two shapes of the same product: the entrance screen (1000x625) and a phone (400x820) */
 let phone=null; const smallPortrait=()=>innerWidth<760&&innerHeight>innerWidth;
 function setPhone(on){ phone=on; scr.classList.toggle("phone",on); document.body.classList.toggle("isPhone",on);
-  $("#devBtn").setAttribute("aria-pressed",on); $("#devLbl").textContent=on?"גרסת המסך בכניסה":"גרסה לטלפון"; fit(); try{ if(current && $("#vRes").classList.contains("on")) renderRes(false,false); }catch(e){} }
+  $("#devBtn").setAttribute("aria-pressed",on); $("#devLbl").textContent=on?"גרסת המסך בכניסה":"גרסה לטלפון"; fit(); try{ if(current && $("#vRes").classList.contains("on")) route&&route.doors ? renderRes(false,false) : renderAway(); }catch(e){} }
 function fit(){ const PW=phone?400:1000, PH=phone?820:625, tight=innerWidth<760; const fw=innerWidth-(tight?12:40), fh=innerHeight-(tight?64:110), s=Math.min(fw/PW,fh/PH);
   scr.style.width=PW+"px"; scr.style.height=PH+"px"; $("#vp").style.width=(PW*s)+"px"; $("#vp").style.height=(PH*s)+"px"; scr.style.transform=`scale(${s})`; }
 addEventListener("resize",()=>{ if(phone===null) return; fit(); }); setPhone(smallPortrait());
@@ -826,7 +828,7 @@ function animateRoute(){
 /* turn-by-turn directions from the front door */
 /* directions the way a person gives them: walk this far, turn at that door */
 function directions(it,rt){
-  const steps=[{t:"נכנסים מדלת הכניסה",at:0}], inAt=Math.hypot(DOOR_IN.x-DOOR_OUT.x,DOOR_IN.y-DOOR_OUT.y);
+  const steps=[], inAt=Math.hypot(DOOR_IN.x-DOOR_OUT.x,DOOR_IN.y-DOOR_OUT.y);
   let from=DOOR_IN, fromAt=inAt, room=roomAt(DOOR_IN.x,DOOR_IN.y);
   for(const d of rt.doors||[]){
     const hx=d.f.x-from.x, hy=d.f.y-from.y, cx=d.bk.x-d.f.x, cy=d.bk.y-d.f.y;
@@ -838,25 +840,26 @@ function directions(it,rt){
   }
   const rest=Math.max(0,rt.len-fromAt);
   if(!(rt.doors||[]).length && rest>=.8) steps.push({t:`ישר ${room&&room.n==="מסדרון"?"במסדרון":""} · ${rest.toFixed(1)} מ׳`.replace("  "," "),at:inAt});
-  steps.push({t:`${it.n} ${it.s}${(rt.doors||[]).length&&rest>=.8?` · עוד ${rest.toFixed(1)} מ׳`:""}`,at:Math.max(0,rt.len-.05)});
+  steps.push({t:(rt.doors||[]).length&&rest>=.8?`עוד ${rest.toFixed(1)} מ׳ עד החפץ`:"הגעת לחפץ",at:Math.max(0,rt.len-.05)});
   return steps;
 }
 let camFull=false, stepsNow=[];
 function renderRes(ringing,animate){
   const it=current,walk=Math.max(3,Math.round(route.len/1.15));
   $("#info").innerHTML=`<div class="nm">${ic(it.i)}<span class="a"></span></div><div class="wh"><span class="b"></span><small class="c"></small></div>
-    <div class="mets"><div><b>${route.len.toFixed(1)}</b><span>מטר מהדלת</span></div><div><b>כ-${walk}</b><span>שניות הליכה</span></div><div><b>${Math.round(it.z*100)}</b><span>ס״מ מהרצפה</span></div></div>
+    <div class="dist">${route.len.toFixed(1)} מ׳ מהדלת · כ-${walk} שניות הליכה</div>
     <ol class="steps" id="steps"></ol>
-    <div class="bat ${it.b<20?"low":""}"><span>סוללה</span><i><s style="width:${it.b}%"></s></i><span>${it.b}% · זז <span class="d"></span></span></div>
+    ${it.b<20&&!ringing?`<div class="rnote">${ic("bell")}הסוללה במדבקה חלשה (${it.b}%)</div>`:""}
     ${ringing?`<div class="rnote">${ic("bell")}המדבקה מצפצפת ומהבהבת</div>`:""}
     <div class="acts">${ringing?`<button class="btn ok" id="bOk">${ic("check")}מצאתי</button>`:`<button class="btn ring" id="bRing">${ic("bell")}צלצול לחפץ</button>`}<button class="btn" id="bNew">${ic("search")}חיפוש חדש</button></div>`;
-  $("#info .a").textContent=it.n; $("#info .b").textContent=roomName(it); $("#info .c").textContent=`${it.s} · ${it.h}`; $("#info .d").textContent=it.moved;
+  $("#info .a").textContent=it.n; $("#info .b").textContent=roomName(it); $("#info .c").textContent=it.s;
   stepsNow=directions(it,route);
   $("#steps").innerHTML=stepsNow.map((s,i)=>`<li class="${!animate||i===0?"":""}"><b>${i+1}</b><span></span></li>`).join("");
   $("#steps").querySelectorAll("li span").forEach((sp,i)=>sp.textContent=stepsNow[i].t);
   if(!animate) $("#steps").querySelectorAll("li").forEach(li=>li.classList.add("on"));
   $("#iso").innerHTML=`<span class="lab">המסלול מדלת הכניסה</span><button class="cam" id="camBtn">${ic(camFull?"focus":"expand")}${camFull?"זום למסלול":"כל הבית"}</button><button class="cam" id="viewBtn" style="left:160px">${ic("cube")}${VIEW==="front"?"מבט תלת-ממדי":"תוכנית קומה"}</button>`+isoSVG(it,route,ringing);
-  const svg=$("#iso svg"), fb=focusBox(it,route);
+  const svg=$("#iso>svg"); let fb=focusBox(it,route);
+  if(fb&&fb.w>FULL.w*.9){ fb=null; $("#camBtn").style.display="none"; $("#viewBtn").style.left="14px"; }
   if(!camFull&&fb){ if(animate) setTimeout(()=>glideTo(svg,fb),900); else svg.setAttribute("viewBox",`${fb.x} ${fb.y} ${fb.w} ${fb.h}`); }
   $("#camBtn").onclick=()=>{ camFull=!camFull; const b=$("#camBtn"); b.innerHTML=`${ic(camFull?"focus":"expand")}${camFull?"זום למסלול":"כל הבית"}`; glideTo(svg,camFull?{x:FULL.x,y:FULL.y,w:FULL.w,h:FULL.h}:fb,700); };
   $("#viewBtn").onclick=()=>{ VIEW=VIEW==="front"?"iso":"front"; viewConsts(); buildIso(); renderRes(ringTimer!==null,false); };
@@ -869,12 +872,12 @@ function renderAway(){
   const it=current, w=waiting.has(it.n);
   $("#info").innerHTML=`<div class="nm">${ic(it.i)}<span class="a"></span></div>
     <span class="away-tag">${ic("out")}לא בבית</span>
-    <div class="wh" style="font-size:16px"><small class="c"></small></div>
-    ${it.with?`<div class="wh" style="font-size:16px;color:#cfc7ff">יצא באותו רגע עם: <b class="w"></b><small>ייתכן שהוא בתוכו או נלקח יחד איתו.</small></div>`:""}
-    <div class="timeline"><div><i></i><span class="t1"></span></div><div><i></i><span>${it.left} · יצא דרך דלת הכניסה</span></div><div><i style="background:#56607a;box-shadow:none"></i><span>מאז: מחוץ לטווח החיישנים, ולכן אי אפשר לצלצל</span></div></div>
+    <div class="wh">יצא היום ב-${it.left}${it.with?`<small>יחד עם <span class="w"></span></small>`:""}</div>
+    <div class="wh awaylast"><small>המקום האחרון בבית</small><span class="t1"></span></div>
+    <div class="awaynote">מחוץ לבית אי אפשר לאתר או לצלצל.</div>
     <div class="acts"><button class="btn vi" id="bWait">${ic("bell")}${w?"נודיע לך כשיחזור ✓":"הודיעו לי כשיחזור"}</button><button class="btn" id="bNew">${ic("search")}חיפוש חדש</button></div>`;
-  $("#info .a").textContent=it.n; $("#info .c").textContent=`יצא היום ב-${it.left}. מחוץ לבית אין חיישנים, ולכן המסך לא מנחש איפה הוא עכשיו.`;
-  $("#info .t1").textContent=`לפני כן: ${it.s}, ${it.lastRoom}`;
+  $("#info .a").textContent=it.n;
+  $("#info .t1").textContent=`${it.lastRoom}, ${it.s}`;
   if(it.with) $("#info .w").textContent=it.with;
   $("#iso").innerHTML=`<span class="lab">המקום האחרון שבו נראה, והיציאה מהבית</span>`+isoSVG(it,route,false);
   $("#bWait").onclick=()=>{ if(waiting.has(it.n)) return; waiting.add(it.n); renderAway();
@@ -911,7 +914,7 @@ function renderSet(){
     <div class="card glass"><h3>הבית</h3><div class="row2"><span>שרטוט הבית<br><small>${house.rooms.length} חדרים · ${house.doors.length} דלתות · ${house.furn.length} רהיטים</small></span><span style="color:${un.length?"var(--am)":"var(--gr)"}">${un.length?"חסרה דלת":"מעודכן"}</span></div>
       <button class="btn sm" id="toEdit">${ic("edit")}עריכת הבית: קירות, דלתות ורהיטים</button></div>
     <div class="card glass"><h3>השבוע בבית</h3><div class="stats"><div><b>23</b><span>חיפושים</span></div><div><b>14 שנ׳</b><span>זמן ממוצע עד שנמצא</span></div><div><b>קלמר</b><span>החפץ שחיפשו הכי הרבה</span></div></div><small style="color:var(--mu)">נתונים לדוגמה</small></div>
-    <div class="card glass"><h3>מצב שבת</h3><div class="row2"><span>הפעלה אוטומטית לפי זמני העיר<br><small>ירושלים · כניסה 16:10, יציאה 17:20</small></span><button class="sw" id="swAuto" role="switch" aria-checked="true" aria-label="מצב שבת אוטומטי"></button></div>
+    <div class="card glass"><h3>מצב שבת</h3><div class="row2"><span>הפעלה אוטומטית לפי זמני העיר<br><small>ירושלים · כניסה 16:10, יציאה 17:20 (זמנים לדוגמה)</small></span><button class="sw" id="swAuto" role="switch" aria-checked="true" aria-label="מצב שבת אוטומטי"></button></div>
       <button class="btn sm" id="shNow">${ic("moon")}הפעלת מצב שבת עכשיו</button></div>
     <div class="card glass"><h3>חיישנים</h3><button class="btn sm" id="toSetup">${ic("radio")}הגדרה ראשונה של המערכת</button>${["פינה צפון-מערבית","פינה צפון-מזרחית","פינה דרום-מערבית","פינה דרום-מזרחית"].map(n=>`<div class="sens"><i></i>${n}<span style="margin-inline-start:auto">מחובר</span></div>`).join("")}</div>
     <div class="card glass"><h3>מדבקות</h3><div class="row2"><span>${items.length} מדבקות</span><button class="btn sm" id="toAll">${ic("list")}לרשימה</button></div><div class="row2"><small>סוללה חלשה: ${items.filter(i=>i.b<20).map(i=>esc(i.n)).join(", ")||"אין"}</small></div></div>`;
@@ -1072,7 +1075,7 @@ async function tour(){
   cap("1/7","07:38 בבוקר. יוצאים לסמינר, והקלמר חסר. מקלידים במסך שבכניסה מה חסר."); if(!await wait(2600)) return;
   await typeIn("קלמר","search"); if(!ok()) return; key("⏎");
   cap("2/7","ארבעה חיישנים מודדים מרחק למדבקה, ומחשבים נקודה אחת."); if(!await wait(1700)) return;
-  cap("3/7","המסך מראה חדר, מקום וגובה, ומצייר את הדרך מהדלת עם הוראות הליכה."); if(!await wait(4200)) return;
+  cap("3/7","המסך מראה חדר ומקום, ומצייר את הדרך מהדלת עם הוראות הליכה."); if(!await wait(4200)) return;
   cap("4/7","לחיצה אחת, והמדבקה על הקלמר מצפצפת ומהבהבת."); $("#bRing")&&$("#bRing").click(); if(!await wait(3200)) return; $("#bOk")&&$("#bOk").click();
   cap("5/7","משקפי השמש לא בבית: המסך מראה מתי יצאו, ומה יצא איתם באותו רגע."); find(items.find(i=>i.n==="משקפי שמש")); if(!await wait(4600)) return;
   cap("6/7","כל בית שונה: מזיזים קירות, מוסיפים דלתות וחלונות, וממקמים רהיטים."); sel=null; tool="select"; show("vEdit"); drawEditor(); if(!await wait(3800)) return;
